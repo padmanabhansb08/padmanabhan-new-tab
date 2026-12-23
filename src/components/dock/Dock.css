@@ -1,0 +1,214 @@
+.launchpad-icon,
+.app-store-icon {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  z-index: 6;
+}
+
+.launchpad-icon svg,
+.app-store-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.dock-container {
+  overflow: auto;
+}
+
+.dock-container::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-scroll-container {
+  position: absolute;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.dock-scroll-container:not(.bottom) {
+  flex-direction: column;
+}
+
+.settings-icon {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  z-index: 9;
+}
+
+.dock-container {
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  backdrop-filter: var(--theme-bg-blur-30);
+  border: 1px solid #9696967a;
+  background-color: var(--theme-bg-dock);
+  z-index: 1;
+  max-width: calc(100vw - 120px);
+}
+
+.dock-arrow {
+  height: 50px;
+  width: 24px;
+  min-width: 24px;
+  background-color: var(--theme-bg);
+  border: none;
+  outline: none;
+  cursor: pointer;
+  color: var(--theme-clr);
+  border-radius: 8px;
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: none;
+  transition: opacity ease-in-out 100ms;
+}
+
+.dock-arrow.visible {
+  opacity: 1;
+  pointer-events: initial;
+  cursor: pointer;
+}
+
+.dock-arrow svg {
+  width: 10px;
+  height: 100%;
+}
+
+.dock-scroll-container:not(.bottom) .dock-arrow {
+  height: 24px;
+  min-height: 24px;
+  width: 50px;
+}
+
+.dock-scroll-container:not(.bottom) .dock-arrow svg {
+  transform: rotate(90deg);
+  width: 100%;
+  height: 10px;
+}
+
+.dock-container:not(.bottom) {
+  max-height: calc(100vh - 120px);
+  max-width: unset;
+}
+
+.dock-scroll-container.right {
+  right: 20px;
+}
+
+.dock-container.right {
+  flex-direction: column;
+  width: 62px;
+  height: fit-content;
+}
+
+.dock-scroll-container.left {
+  left: 20px;
+}
+
+.dock-container.left {
+  flex-direction: column;
+  width: 62px;
+  height: fit-content;
+}
+
+.dock-divider {
+  width: 2px;
+  min-width: 2px;
+  height: 100%;
+  border-radius: 10px;
+  background-color: var(--theme-clr);
+}
+
+.dock-scroll-container.bottom {
+  bottom: 20px;
+}
+
+.dock-container.right .dock-divider,
+.dock-container.left .dock-divider {
+  height: 2px;
+  min-height: 2px;
+  width: 100%;
+}
+
+.dock-site__item {
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dock-site__item.folder-icon-container {
+  background-color: transparent;
+}
+
+.dock-site__item.with-link {
+  cursor: pointer;
+}
+
+.dock-site__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dock-container .settings-icon,
+.dock-container .launchpad-icon,
+.dock-container .app-store-icon,
+.dock-container .dock-site__item {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dock-container .dock-site__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.todo-button,
+.sticky-notes-button,
+.focus-button,
+.freeform-button,
+.screen-recorder-button {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.todo-button svg,
+.sticky-notes-button svg,
+.focus-button svg,
+.freeform-button svg,
+.screen-recorder-button svg {
+  width: 100%;
+  height: 100%;
+}

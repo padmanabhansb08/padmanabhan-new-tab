@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy - Padmanabhan's New Tab</title>
+    <style>
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: linear-gradient(180deg, #f5f6f8, #e9ebee);
+        color: #1c1c1c;
+        margin: 0;
+        padding: 60px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 40px 48px;
+        max-width: 800px;
+        width: 100%;
+        line-height: 1.7;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        color: #111;
+        margin-bottom: 4px;
+      }
+
+      .subtitle {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 32px;
+        color: #333;
+      }
+
+      p {
+        margin-bottom: 16px;
+        color: #222;
+      }
+
+      a {
+        color: #007aff;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      footer {
+        margin-top: 40px;
+        font-size: 0.9rem;
+        color: #777;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Privacy Policy</h1>
+      <p class="subtitle"><strong>Last updated:</strong> March 2026</p>
+
+      <h2>Overview</h2>
+      <p>
+        Padmanabhan's New Tab is a Chrome extension providing a macOS-style new tab
+        experience. It includes widgets for clock, calendar, search, notes, and
+        links. This extension is built for personal convenience. It does not
+        store personal information on external servers.
+      </p>
+
+      <h2>Google Sign-In</h2>
+      <p>
+        Padmanabhan's New Tab uses <strong>Google Sign-In</strong> only to let users access
+        their Google Calendar events securely within the extension. The sign-in
+        process is handled entirely by Google’s own authentication interface.
+        The extension never has access to your password or sensitive
+        credentials.
+      </p>
+
+      <h2>Permissions</h2>
+      <p>The extension requests only the minimum permissions required:</p>
+      <ul>
+        <li>
+          <strong>identity</strong> — for optional Google Sign-In and calendar
+          events.
+        </li>
+        <li>
+          <strong>https://www.googleapis.com/auth/calendar.readonly</strong> —
+          to read your Google Calendar events (if enabled).
+        </li>
+        <li>
+          <strong>storage</strong> — to save local preferences and
+          <strong>optional</strong> user notes via Chrome Sync.
+        </li>
+        <li>
+          <strong>chrome_url_overrides</strong> — to replace the default new tab
+          page.
+        </li>
+      </ul>
+      <p>
+        All data stays on your device or your personal Google account. Padmanabhan's New Tab
+        does <strong>not</strong> share data with third-party servers.
+      </p>
+
+      <h2>Data Collection and Usage</h2>
+      <p>Padmanabhan's New Tab does not transmit personal data to our servers.</p>
+      <p>
+        Any data retrieved via Google APIs (such as calendar events) is
+        displayed only within your local browser session and not stored or
+        shared externally.
+      </p>
+      <p>
+        <strong>Optional User Notes (Website Content):</strong> The notes
+        syncing is <strong>disabled by default</strong>. Syncing is an
+        <strong>opt-in feature</strong>. If enabled, text is saved using
+        <code>chrome.storage.sync</code>. This syncs notes across your devices
+        via your Google account. We do not read or store this text on external
+        servers. Notes are not sold or used for tracking.
+      </p>
+
+      <h2>Data Protection Mechanisms for Sensitive Data</h2>
+      <p>We ensure security for your Calendar Events and Synced Notes:</p>
+      <p>
+        Padmanabhan's New Tab ensures robust security for the Google user data it accesses
+        (Calendar Events). Since the extension <b>does not transmit or store</b>
+        this sensitive data on any external servers controlled by the developer,
+        the following mechanisms are in place:
+      </p>
+      <ul>
+        <li>
+          <strong>Secure Communication (TLS/HTTPS):</strong> All data fetched
+          from and sent to Google APIs, including the authentication process
+          (OAuth 2.0 via <code>chrome.identity</code>), is transmitted
+          exclusively over <b>secure, encrypted channels</b> using Transport
+          Layer Security (<b>TLS/HTTPS</b>). This prevents eavesdropping and
+          tampering during data transfer.
+        </li>
+        <li>
+          <strong>Client-Side Processing:</strong> Sensitive Calendar data is
+          processed and rendered
+          <b>entirely within the user's local browser environment</b>. It
+          remains on the user's device and is secured by the operating system
+          and browser's built-in sandboxing and security features.
+        </li>
+        <li>
+          <strong>OAuth 2.0 Compliance:</strong> We adhere strictly to the
+          <b>OAuth 2.0 protocol</b>, ensuring that we never handle or store the
+          user's Google credentials (passwords). We only interact with Google's
+          secure access tokens.
+        </li>
+        <li>
+          <strong>Data Minimization:</strong> The extension is limited to
+          <b>read-only access</b> (<code>calendar.readonly</code>) to Google
+          Calendar data, significantly reducing the security surface area.
+        </li>
+      </ul>
+
+      <h2>Data Retention and Deletion</h2>
+      <p>You control your data:</p>
+      <ul>
+        <li>
+          <strong>Retention:</strong> Google user data is retained
+          <b>only for the duration of the browser session</b> or as a temporary
+          cache in local browser storage to improve performance while the
+          extension is installed. Notes stay in your Chrome Sync data until you
+          delete them. They are <b>not</b> on any developer-controlled servers.
+        </li>
+        <li>
+          <strong>Uninstallation:</strong> Removing the extension deletes local
+          data. Synced data can be cleared via Chrome Sync settings.
+        </li>
+        <li>
+          <strong>Revoking Access:</strong> You can stop calendar access at
+          <a href="https://myaccount.google.com/permissions" target="_blank"
+            >Google Account Security</a
+          >.
+        </li>
+      </ul>
+
+      <h2>Third-Party Services</h2>
+      <p>
+        We use official Google and Chrome APIs. Review
+        <a href="https://policies.google.com/privacy" target="_blank"
+          >Google’s Privacy Policy</a
+        >
+        for more info.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions? Contact the developer via the Chrome Web Store or
+        <a href="https://github.com/padmanabhansb08" target="_blank" rel="noreferrer">GitHub</a>.
+      </p>
+
+      <footer>Personal edition for Padmanabhan. <a href="SOURCE_NOTICES.txt">Source notices</a> · <a href="LICENSE.txt">GPL v3 license</a></footer>
+    </div>
+  </body>
+</html>

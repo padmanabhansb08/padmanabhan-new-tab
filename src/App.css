@@ -1,0 +1,1141 @@
+.App {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--theme-bg);
+  color: var(--theme-clr);
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: center center;
+}
+
+.App.has-dynamic-bg,
+.App.has-interactive-bg {
+  background-color: transparent !important;
+}
+
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-clr);
+}
+
+.App.theme-system,
+body:has(.App.theme-system),
+.App.theme-light,
+body:has(.App.theme-light) {
+  --theme-bg: #efefee;
+  --theme-bg-secondary: #efefee;
+  --theme-bg-with-opacity: #efeeee9e;
+  --theme-bg-with-opacity-50: #efeeee93;
+  --theme-selection-color: #0883fd;
+  --theme-bg-dock: #efeeee6b;
+  --theme-clr: #272727;
+  --theme-shadow: #adadada3;
+  --theme-border: #c6c6c6;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #fdfdfd;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #a1a1a1;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #a1a1a1;
+
+  --widget-background: #ffffff;
+  --digital-clock-bg: #ffffff;
+
+  --window-expand-bg: #959595;
+  --active-window-indicator: #2c2c2c;
+
+  --calendar-date-text-color: #272727;
+
+  --clock-1-background: #b3b2b3;
+  --clock-1-dial-background: #ffffff;
+
+  --input-caret-color: #015ce0;
+
+  --input-search-icon-color: #545454;
+
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #595958;
+
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: #3d3d3d;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #bcbcbc;
+
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-dark,
+body:has(.App.theme-dark) {
+  --theme-bg: #2e2d2c;
+  --theme-bg-secondary: #2e2d2c;
+  --theme-selection-color: #0883fd;
+  --theme-bg-with-opacity: #2e2d2c9e;
+  --theme-bg-with-opacity-50: #2e2d2cbf;
+  --theme-bg-dock: #0000002b;
+  --theme-clr: #dfdfdf;
+  --theme-shadow: rgba(0, 0, 0, 0.747);
+  --theme-border: #585856;
+  --theme-link-clr: #9ba6ff;
+  --theme-button-bg: #656665;
+  --theme-toggle-bg: #656665;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #a1a1a1;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #a1a1a1;
+
+  --widget-background: #2e2e2e;
+  --digital-clock-bg: #000000;
+
+  --window-expand-bg: #878787;
+  --active-window-indicator: #c4c5c5;
+
+  --calendar-date-text-color: #dfdfdf;
+
+  --clock-1-background: #24272b;
+  --clock-1-dial-background: #ffffff;
+
+  --input-caret-color: #71ccff;
+
+  --input-search-icon-color: #a6a6a5;
+
+  --search-engine-tile-indicator-bg: #555657;
+  --search-engine-tile-icon-clr: #e6f0f7;
+
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.7);
+  --settings-side-panel-text-color: white;
+  --settings-side-panel-bg: rgba(0, 0, 0, 0.25);
+
+  --launchpad-tab-selected-bg: #ffffff5c;
+
+  --calendar-has-event-bg-color: #f1f9ff;
+  --calendar-events-banner-background-color: #2a4f6799;
+  --calendar-events-banner-text-color: #f1f9ff;
+}
+
+.App.theme-dark .search-engine-switcher__tile-selection-indicator.selected {
+  --search-engine-tile-icon-clr: white;
+}
+
+@media (prefers-color-scheme: dark) {
+  .App.theme-system,
+  body:has(.App.theme-system),
+  .App.theme-dark,
+  body:has(.App.theme-dark) {
+    --theme-bg: #2e2d2c;
+    --theme-bg-secondary: #2e2d2c;
+    --theme-selection-color: #0883fd;
+    --theme-bg-with-opacity: #2e2d2c9e;
+    --theme-bg-with-opacity-50: #2e2d2cb3;
+    --theme-bg-dock: #0000002b;
+    --theme-clr: #dfdfdf;
+    --theme-shadow: rgba(0, 0, 0, 0.617);
+    --theme-border: #585856;
+    --theme-link-clr: #9ba6ff;
+    --theme-button-bg: #656665;
+    --theme-toggle-bg: #656665;
+    --theme-bg-blur: blur(60px) saturate(150%);
+    --theme-bg-blur-30: blur(30px) saturate(150%);
+
+    --calendar-1-week-text-color: #ff453a;
+    --calendar-1-month-text-color: #a1a1a1;
+    --calendar-month-text-color: #ff3b31;
+    --calendar-events-current-date-text-color: #ff3b31;
+    --calendar-sunday-text-color: #a1a1a1;
+
+    --widget-background: #2e2e2e;
+    --digital-clock-bg: #000000;
+
+    --window-expand-bg: #878787;
+    --active-window-indicator: #c4c5c5;
+
+    --calendar-date-text-color: #dfdfdf;
+
+    --clock-1-background: #24272b;
+    --clock-1-dial-background: #ffffff;
+
+    --input-caret-color: #71ccff;
+
+    --input-search-icon-color: #a6a6a5;
+
+    --search-engine-tile-indicator-bg: #555657;
+    --search-engine-tile-icon-clr: #e6f0f7;
+
+    --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.7);
+    --settings-side-panel-text-color: white;
+    --settings-side-panel-bg: rgba(0, 0, 0, 0.25);
+
+    --launchpad-tab-selected-bg: #ffffff5c;
+
+    --calendar-has-event-bg-color: #f1f9ff;
+    --calendar-events-banner-background-color: #2a4f6799;
+    --calendar-events-banner-text-color: #f1f9ff;
+  }
+
+  .App.theme-system .search-engine-switcher__tile-selection-indicator.selected,
+  .App.theme-dark .search-engine-switcher__tile-selection-indicator.selected {
+    --search-engine-tile-icon-clr: white;
+  }
+}
+
+.App.theme-blue,
+.appearance__theme-color-option.theme-blue,
+body:has(.App.theme-blue) {
+  --theme-bg: #c9e0ff;
+  --theme-bg-secondary: #b1d2ff;
+  --theme-bg-with-opacity: #9be3ff52;
+  --theme-bg-with-opacity-50: #9be3ff9b;
+  --theme-selection-color: #0052bf;
+  --theme-bg-dock: #a5e6ff75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #727272;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #7eb6ff;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #7c7c7c;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #7c7c7c;
+  --widget-background: #accfff;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #528cd9;
+  --active-window-indicator: #528cd9;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #5fa0f7;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #015ce0;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #3a5e8f;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: #3d3d3d;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #81b7ff;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #2a4f6799;
+  --calendar-events-banner-text-color: #f1f9ff;
+}
+
+.App.theme-red,
+.appearance__theme-color-option.theme-red,
+body:has(.App.theme-red) {
+  --theme-bg: #ffe0e0;
+  --theme-bg-secondary: #ffc1c1;
+  --theme-bg-with-opacity: #ffa5a552;
+  --theme-bg-with-opacity-50: #ffa5a58a;
+  --theme-selection-color: #f10202;
+  --theme-bg-dock: #ffa5a575;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #c6c6c6;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #ff6464;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff493e;
+  --calendar-1-month-text-color: white;
+  --calendar-month-text-color: black;
+  --calendaevents-dateth-text-color: black;
+  --calendar-sunday-text-color: #666666;
+  --widget-background: #ffc8c8;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #ffb9b9;
+  --active-window-indicator: #dd4646;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #ff8f8f;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #015ce0;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #8f3a3a;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ffa8a8;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-orange,
+.appearance__theme-color-option.theme-orange,
+body:has(.App.theme-orange) {
+  --theme-bg: #ffd9c7;
+  --theme-bg-secondary: #ffd1ba;
+  --theme-bg-with-opacity: #efad8c6b;
+  --theme-bg-with-opacity-50: #efad8c97;
+  --theme-selection-color: #ea4e00;
+  --theme-bg-dock: #ffbc9b75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #777474;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #fd9763;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #737373;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #737373;
+  --widget-background: #ffc8ac;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #dc8154;
+  --active-window-indicator: #d87e51;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #d8926f;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #015ce0;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #865841;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ff9f6f;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-purple,
+.appearance__theme-color-option.theme-purple,
+body:has(.App.theme-purple) {
+  --theme-bg: #ebeaff;
+  --theme-bg-secondary: #e5e4ff;
+  --theme-bg-with-opacity: #a8a5ff52;
+  --theme-bg-with-opacity-50: #a8a5ff87;
+  --theme-selection-color: #4f4eac;
+  --theme-bg-dock: #cac8ff75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #777474;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #b6b8ff;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #7c7c7c;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #7c7c7c;
+  --widget-background: #d5ceff;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #bfc0ff;
+  --active-window-indicator: #cecbff;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #515876;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #c5bafd;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #655da3;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #a7a7ff;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-pink,
+.appearance__theme-color-option.theme-pink,
+body:has(.App.theme-pink) {
+  --theme-bg: #ffeaf3;
+  --theme-bg-secondary: #ffe4ef;
+  --theme-bg-with-opacity: #ffa5c952;
+  --theme-bg-with-opacity-50: #ffa5c97e;
+  --theme-selection-color: #ac4e77;
+  --theme-bg-dock: #ffc8de75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #777474;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #ffb6d9;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #6a6a6a;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #6a6a6a;
+  --widget-background: #ffcedd;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #ffbfdd;
+  --active-window-indicator: #ffcbdd;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #76515e;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #fdbad8;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #a35d7f;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ffabd1;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-brown,
+.appearance__theme-color-option.theme-brown,
+body:has(.App.theme-brown) {
+  --theme-bg: #fff3ea;
+  --theme-bg-secondary: #ffeee4;
+  --theme-bg-with-opacity: #ffc9a552;
+  --theme-bg-with-opacity-50: #ffc9a57b;
+  --theme-selection-color: #ac764e;
+  --theme-bg-dock: #ffe1c875;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #c6c6c6;
+  --theme-link-clr: #4b4bff;
+  --theme-button-bg: #ffcfb6;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #7c7c7c;
+  --calendar-month-text-color: #ff3b31;
+  --calendar-events-current-date-text-color: #ff3b31;
+  --calendar-sunday-text-color: #7c7c7c;
+  --widget-background: #ffdfce;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #ffd9bf;
+  --active-window-indicator: #ffe2cb;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #765e51;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #fdc6ba;
+  --input-search-icon-color: #545454;
+  --search-engine-tile-indicator-bg: #d2d1d0;
+  --search-engine-tile-icon-clr: #a3765d;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ffc69b;
+  --calendar-has-event-bg-color: #19354a;
+  --calendar-events-banner-background-color: #83ceff99;
+  --calendar-events-banner-text-color: #19354a;
+}
+
+.App.theme-teal,
+.appearance__theme-color-option.theme-teal,
+body:has(.App.theme-teal) {
+  --theme-bg: #dff8f6;
+  --theme-bg-secondary: #d1f2ef;
+  --theme-bg-with-opacity: #8fe4dc52;
+  --theme-bg-with-opacity-50: #8fe4dc8a;
+  --theme-selection-color: #0f8f88;
+  --theme-bg-dock: #a9efe775;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #6f8f8d;
+  --theme-link-clr: #2363e8;
+  --theme-button-bg: #9ddfd8;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #63706f;
+  --calendar-month-text-color: #0f8f88;
+  --calendar-events-current-date-text-color: #0f8f88;
+  --calendar-sunday-text-color: #63706f;
+  --widget-background: #c7ece8;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #8fd6cf;
+  --active-window-indicator: #79c6be;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #3f8b86;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #0f8f88;
+  --input-search-icon-color: #4d5e5d;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #2f7b76;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #92dbd4;
+  --calendar-has-event-bg-color: #11484b;
+  --calendar-events-banner-background-color: #0d7f7a99;
+  --calendar-events-banner-text-color: #efffff;
+}
+
+.App.theme-mint,
+.appearance__theme-color-option.theme-mint,
+body:has(.App.theme-mint) {
+  --theme-bg: #edfbe3;
+  --theme-bg-secondary: #e2f8d2;
+  --theme-bg-with-opacity: #b9ef8f52;
+  --theme-bg-with-opacity-50: #b9ef8f85;
+  --theme-selection-color: #4e9a2d;
+  --theme-bg-dock: #caf4aa75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #7f9570;
+  --theme-link-clr: #2a59d1;
+  --theme-button-bg: #c8efa8;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #687163;
+  --calendar-month-text-color: #4e9a2d;
+  --calendar-events-current-date-text-color: #4e9a2d;
+  --calendar-sunday-text-color: #687163;
+  --widget-background: #d9f2c1;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #b7e38c;
+  --active-window-indicator: #a8d775;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #6d8f51;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #4e9a2d;
+  --input-search-icon-color: #53604b;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #62844f;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #b5eb8c;
+  --calendar-has-event-bg-color: #214125;
+  --calendar-events-banner-background-color: #5d943f99;
+  --calendar-events-banner-text-color: #f5ffef;
+}
+
+.App.theme-gold,
+.appearance__theme-color-option.theme-gold,
+body:has(.App.theme-gold) {
+  --theme-bg: #fff4d8;
+  --theme-bg-secondary: #ffedc1;
+  --theme-bg-with-opacity: #ffd36b52;
+  --theme-bg-with-opacity-50: #ffd36b87;
+  --theme-selection-color: #b77900;
+  --theme-bg-dock: #ffe09a75;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #9d8756;
+  --theme-link-clr: #3154db;
+  --theme-button-bg: #ffd67e;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #766a4f;
+  --calendar-month-text-color: #b77900;
+  --calendar-events-current-date-text-color: #b77900;
+  --calendar-sunday-text-color: #766a4f;
+  --widget-background: #ffe7a8;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #ffc85b;
+  --active-window-indicator: #f0ba50;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #947341;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #b77900;
+  --input-search-icon-color: #625645;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #977139;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ffd06e;
+  --calendar-has-event-bg-color: #4d3b17;
+  --calendar-events-banner-background-color: #c58d2299;
+  --calendar-events-banner-text-color: #fff9ef;
+}
+
+.App.theme-rose,
+.appearance__theme-color-option.theme-rose,
+body:has(.App.theme-rose) {
+  --theme-bg: #fff0eb;
+  --theme-bg-secondary: #ffe5dd;
+  --theme-bg-with-opacity: #ffb29a52;
+  --theme-bg-with-opacity-50: #ffb29a87;
+  --theme-selection-color: #d15d43;
+  --theme-bg-dock: #ffc9b875;
+  --theme-clr: black;
+  --theme-shadow: #adadad97;
+  --theme-border: #9a7b72;
+  --theme-link-clr: #3550dd;
+  --theme-button-bg: #ffc0ad;
+  --theme-toggle-bg: #ccc;
+  --theme-bg-blur: blur(60px) saturate(150%);
+  --theme-bg-blur-30: blur(30px) saturate(150%);
+  --calendar-1-week-text-color: #ff453a;
+  --calendar-1-month-text-color: #7d675f;
+  --calendar-month-text-color: #d15d43;
+  --calendar-events-current-date-text-color: #d15d43;
+  --calendar-sunday-text-color: #7d675f;
+  --widget-background: #ffd8ca;
+  --digital-clock-bg: #ffffff;
+  --window-expand-bg: #ffb299;
+  --active-window-indicator: #f4a88f;
+  --calendar-date-text-color: #272727;
+  --clock-1-background: #a86d5a;
+  --clock-1-dial-background: #ffffff;
+  --input-caret-color: #d15d43;
+  --input-search-icon-color: #63544f;
+  --search-engine-tile-indicator-bg: #d2d2d0;
+  --search-engine-tile-icon-clr: #a06556;
+  --settings-side-panel-blur: blur(60px) saturate(150%) brightness(0.98);
+  --settings-side-panel-text-color: black;
+  --settings-side-panel-bg: rgba(255, 255, 255, 0.45);
+
+  --launchpad-tab-selected-bg: #ffb79f;
+  --calendar-has-event-bg-color: #5c2f21;
+  --calendar-events-banner-background-color: #d9775f99;
+  --calendar-events-banner-text-color: #fff7f3;
+}
+
+.main-content {
+  display: grid;
+  grid-template-columns: auto auto;
+  z-index: 1;
+}
+
+.main-content.has-clock-calendar {
+  gap: 100px;
+}
+
+.wallpaper-blur-container {
+  position: absolute;
+  z-index: 0;
+  background-color: transparent;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.section-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.clock-widget-container {
+  position: relative;
+  width: 12.5rem;
+  height: 12.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clock-widget-fullscreen-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  padding: 0;
+}
+
+.clock-widget-container:hover .clock-widget-fullscreen-btn,
+.clock-widget-fullscreen-btn:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.clock-widget-fullscreen-btn:hover {
+  background: rgba(0, 0, 0, 0.72);
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.clock-widget-fullscreen-btn:active {
+  transform: scale(0.95);
+}
+
+.clock-widget-fullscreen-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.weather-battery-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.section-2 {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-self: center;
+}
+
+.main-content.layout-reversed .section-1 {
+  order: 2;
+}
+.main-content.layout-reversed .section-2 {
+  order: 1;
+}
+
+.accessible:focus-visible,
+.accessible:has(input:focus-visible),
+button:focus-visible {
+  outline: 2px solid rgb(83 83 255);
+  outline-offset: 0px;
+  border-radius: 12px;
+}
+
+.greeting {
+  color: var(--theme-clr);
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.App.has-bg .greeting {
+  text-shadow: 1px 1px 2px var(--theme-shadow);
+}
+
+.tooltip {
+  position: relative;
+}
+
+.tooltip:hover::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  padding: 8px 16px;
+  background-color: var(--theme-bg);
+  font-size: 14px;
+  border-radius: 8px;
+  color: var(--theme-clr);
+  white-space: nowrap;
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+}
+
+.tooltip:hover::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background-color: var(--theme-bg);
+  z-index: 6;
+  border-bottom-right-radius: 4px;
+  border-top-left-radius: 12px;
+  border-bottom: 1px solid var(--theme-border);
+  border-right: 1px solid var(--theme-border);
+}
+
+/* TODO: tooltip left and right positioning not working as expected
+to be revisited in future */
+.tooltip-left:hover::after,
+.tooltip-left:hover::before,
+.tooltip-right:hover::after,
+.tooltip-right:hover::before {
+  display: none;
+}
+
+.tooltip-bottom:hover::after {
+  top: calc(100% + 30px);
+  bottom: unset;
+}
+
+.tooltip-bottom:hover::before {
+  top: calc(100% + 21px);
+  transform: translateX(-50%) translateY(-14px) rotate(225deg);
+}
+
+.disabled {
+  opacity: 0.5;
+  filter: saturate(0);
+  pointer-events: none;
+}
+
+.draggable {
+  cursor: grab;
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+.non-draggable {
+  cursor: auto;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  background-color: var(--theme-button-bg);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: inherit;
+  font-weight: inherit;
+  width: fit-content;
+}
+
+.button-primary {
+  background-color: var(--theme-selection-color);
+  color: white;
+}
+
+.button-icon {
+  background: var(--theme-button-bg);
+  border-radius: 6px;
+  height: 24px;
+  width: 24px;
+  min-width: 24px;
+  outline: none;
+  color: var(--theme-clr);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.break-word {
+  word-break: break-word;
+}
+
+.main-content.widgets-away-from-dock.dock-bottom {
+  padding-bottom: 82px;
+}
+
+.main-content.widgets-away-from-dock.dock-right {
+  padding-right: 82px;
+}
+
+.main-content.widgets-away-from-dock.dock-left {
+  padding-left: 82px;
+}
+
+@media screen and (max-width: 1080px) {
+  .main-content.has-clock-calendar {
+    gap: 50px;
+  }
+}
+
+@media screen and (max-width: 960px) {
+  .main-content {
+    grid-template-columns: auto;
+  }
+  .section-1 {
+    flex-direction: row;
+  }
+
+  .weather-battery-row {
+    flex-direction: column;
+  }
+
+  .main-content.has-clock-calendar {
+    gap: 24px;
+  }
+}
+
+@media screen and (max-width: 816px) {
+  body {
+    zoom: 80%;
+  }
+}
+
+@media screen and (max-width: 646px) {
+  body {
+    zoom: 70%;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  body {
+    zoom: 60%;
+  }
+}
+
+@media screen and (max-width: 516px) {
+  body {
+    zoom: 60%;
+  }
+
+  .section-2 {
+    max-width: 520px !important;
+  }
+
+  .search__container {
+    min-width: 520px !important;
+  }
+}
+
+@media screen and (max-width: 412px) {
+  body {
+    zoom: 50%;
+  }
+
+  .section-2 {
+    max-width: 520px !important;
+  }
+
+  .search__container {
+    min-width: 520px !important;
+  }
+}
+
+/* CRT Wake-up Animation */
+@keyframes crt-wake-up {
+  0% {
+    transform: scale(1, 0.002);
+    opacity: 0;
+    filter: blur(10px) drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+  }
+  30% {
+    transform: scale(1, 0.002);
+    opacity: 1;
+    filter: blur(5px) drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+  }
+  60% {
+    transform: scale(1, 1.1);
+    opacity: 1;
+    filter: blur(1px) drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.load-animation-crt-wake-up {
+  animation: crt-wake-up 0.45s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  transform-origin: center center;
+}
+
+/* Fade In Animation */
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.load-animation-fade-in {
+  animation: fade-in 0.6s ease forwards;
+}
+
+/* Scale Up Animation */
+@keyframes scale-up {
+  0% {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.load-animation-scale-up {
+  animation: scale-up 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Chromatic Shift Animation */
+.load-animation-chromatic-shift {
+  filter: url(#chromatic-shift-filter);
+}
+
+/* Iris Reveal Animation */
+.load-animation-iris-reveal {
+  animation: iris-reveal-anim 0.6s ease-out forwards;
+}
+@keyframes iris-reveal-anim {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(150% at 50% 50%);
+  }
+}
+
+/* Camera Focus Animation */
+.load-animation-camera-focus {
+  animation: camera-focus-anim 0.7s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+@keyframes camera-focus-anim {
+  0% {
+    filter: blur(15px) brightness(1.5);
+    transform: scale(1.05);
+  }
+  100% {
+    filter: blur(0px) brightness(1);
+    transform: scale(1);
+  }
+}
+
+/* Float In Animation */
+.load-animation-float-in {
+  animation: float-in-anim 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+@keyframes float-in-anim {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* TV Static Burst Animation */
+.tv-static-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: difference;
+  animation: static-fade-and-flicker 0.6s steps(10) forwards;
+}
+
+@keyframes static-fade-and-flicker {
+  0% {
+    opacity: 0.85;
+    background-position: 0 0;
+  }
+  20% {
+    opacity: 0.7;
+    background-position: -50px 50px;
+  }
+  40% {
+    opacity: 0.55;
+    background-position: 100px -50px;
+  }
+  60% {
+    opacity: 0.3;
+    background-position: -100px 100px;
+  }
+  80% {
+    opacity: 0.15;
+    background-position: 50px -100px;
+  }
+  100% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+}
+
+/* Active Space Capsule */
+.active-space-capsule {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: var(--theme-bg-with-opacity);
+  border: 1px solid var(--theme-border);
+  border-radius: 20px;
+  backdrop-filter: var(--theme-bg-blur);
+  -webkit-backdrop-filter: var(--theme-bg-blur);
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  cursor: default;
+  user-select: none;
+}
+
+.App.theme-dark .active-space-capsule,
+body:has(.App.theme-dark) .active-space-capsule {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.space-color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.space-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--theme-clr);
+  white-space: nowrap;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

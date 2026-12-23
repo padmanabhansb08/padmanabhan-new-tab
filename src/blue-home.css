@@ -1,0 +1,186 @@
+/* Blue-only home: shared tokens also theme dialogs and dock tools. */
+.App.blue-home {
+  --theme-bg: #092653;
+  --theme-bg-secondary: #12396a;
+  --theme-bg-with-opacity: #12396ab3;
+  --theme-bg-with-opacity-50: #12396a99;
+  --theme-bg-dock: #12396a99;
+  --theme-clr: #e5f3ff;
+  --theme-clr-secondary: #b3d4f3;
+  --theme-selection-color: #65b5ff;
+  --theme-shadow: #03152b55;
+  --theme-border: #91caff40;
+  --theme-link-clr: #a2d5ff;
+  --theme-button-bg: #24558a;
+  --theme-toggle-bg: #38628b;
+  --widget-background: #103563b3;
+  --digital-clock-bg: #103563b3;
+  --calendar-1-week-text-color: #83c6ff;
+  --calendar-1-month-text-color: #b3d4f3;
+  --calendar-month-text-color: #83c6ff;
+  --calendar-events-current-date-text-color: #83c6ff;
+  --calendar-date-text-color: #e5f3ff;
+  --calendar-sunday-text-color: #b3d4f3;
+  --clock-1-background: #103563b3;
+  --clock-1-dial-background: #d4eaff;
+  --input-caret-color: #a2d5ff;
+  --input-search-icon-color: #b3d4f3;
+  --settings-side-panel-text-color: #e5f3ff;
+  --settings-side-panel-bg: #103563ed;
+  --settings-side-panel-blur: blur(30px);
+  --launchpad-tab-selected-bg: #3877b9;
+  background-color: var(--theme-bg);
+  background-image: linear-gradient(#061a3822, #061a3844), url('./assets/blue-waves.svg');
+  background-size: cover;
+  background-position: right top;
+  min-height: 100svh;
+  height: auto;
+  padding: 56px 24px 110px;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+.App.blue-home.theme-blue-mist { --widget-background: #3a75aab3; --theme-bg-with-opacity: #326ba3b3; --theme-bg-with-opacity-50: #326ba399; }
+.App.blue-home.theme-blue-midnight { --widget-background: #061d40cc; --theme-bg-with-opacity: #061d40cc; --theme-bg-with-opacity-50: #061d40b3; }
+.blue-home > .dynamic-wallpaper, .blue-home > .interactive-wallpaper { display: none; }
+.blue-home .main-content, .blue-home .main-content.has-clock-calendar {
+  width: min(100%, 720px); display: flex; flex-direction: column; gap: 30px; padding: 0;
+}
+.blue-home .section-1, .blue-home .section-2 { order: initial !important; width: 100%; max-width: 100% !important; }
+.blue-home .widgets-container { flex-direction: row; justify-content: center; gap: 24px; width: 100%; }
+.blue-home .right-widgets-container { display: flex; flex-direction: column; gap: 22px; }
+.blue-home [data-widget='greeting'] { order: 0; text-align: center; }
+.blue-home [data-widget='search-bar'] { order: 1; }
+.blue-home [data-widget='top-sites'] { order: 2; }
+.blue-home [data-widget='weather-battery'] { order: 3; }
+.blue-home .weather-battery-row { justify-content: center; flex-direction: row; }
+.blue-home .greeting { margin: 0; font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -.04em; }
+.blue-home .search__container { min-width: 0 !important; width: 100%; box-sizing: border-box; height: 64px; border-radius: 22px; padding: 8px 16px; }
+.blue-home .search__container input { min-width: 0; font-size: 1.2rem; }
+.blue-home .top-sites__container-wrapper { border-radius: 22px; }
+.blue-home .top-sites__container { padding: 8px 18px; }
+.blue-home .battery-widget { border: 1px solid var(--theme-border); backdrop-filter: blur(24px); }
+.blue-home .battery-widget__arc-fill { stroke: var(--theme-selection-color); }
+.blue-home .battery-widget__icon img { filter: brightness(0) invert(1); }
+.blue-home .right-widget-drag-indicator, .blue-home .widget-drag-indicator { display: none; }
+.blue-home .appearance__theme-selection-container, .blue-home .appearance__theme-color-option.theme-none { display: none; }
+.appearance__theme-color-option.theme-blue-mist { background: #78b5e7; }
+.appearance__theme-color-option.theme-blue-midnight { background: #092653; }
+.blue-home .voice-search .blobs { filter: grayscale(1) sepia(1) saturate(3) hue-rotate(170deg); }
+@media screen and (max-width: 816px) { body:has(.blue-home) { zoom: 100%; } }
+@media screen and (max-width: 500px) {
+  .App.blue-home { padding: 32px 16px 100px; }
+  .blue-home .widgets-container { gap: 12px; }
+  .blue-home .widgets-container__slot { width: calc((100vw - 44px) / 2); height: calc((100vw - 44px) / 2); max-width: 200px; max-height: 200px; }
+  .blue-home .widgets-container__item { transform: scale(.78); }
+  .blue-home .weather-battery-row { flex-wrap: wrap; }
+}
+.blue-home .right-widgets-container { max-width: none; }
+.blue-home .hour-number { color: var(--theme-bg); }
+.blue-home .clock-1__sec-hand svg * { fill: var(--theme-selection-color); stroke: var(--theme-selection-color); }
+
+.blue-home [data-widget='quick-search'] { order: 2; }
+.blue-home [data-widget='top-sites'] { order: 3; }
+.blue-home [data-widget='weather-battery'] { order: 4; }
+.blue-home .search-engine-switcher__container { border-radius: 22px; }
+.blue-home .search-engine-switcher__tile-selection-indicator { background: var(--theme-button-bg); color: var(--theme-clr); }
+.blue-home .search-engine-switcher__tile-selection-indicator.selected { background: var(--theme-selection-color); color: var(--theme-bg); }
+.blue-home .search-engine__arrow:disabled { display: none; }
+/* Charcoal surfaces, gray typography, and blue accents. */
+.App.blue-home {
+  --theme-bg: #0b0e14;
+  --theme-bg-secondary: #181e28;
+  --theme-bg-with-opacity: #161d29d9;
+  --theme-bg-with-opacity-50: #1c2532cf;
+  --theme-bg-dock: #121923c9;
+  --theme-clr: #e3e8ef;
+  --theme-clr-secondary: #a6b2c1;
+  --theme-selection-color: #66b3ff;
+  --theme-shadow: #00000050;
+  --theme-border: #8cabc233;
+  --theme-link-clr: #9bcaff;
+  --theme-button-bg: #2b3748;
+  --theme-toggle-bg: #3d4858;
+  --widget-background: #141b26c9;
+  --digital-clock-bg: #141b26c9;
+  --calendar-1-month-text-color: #a6b2c1;
+  --calendar-date-text-color: #e3e8ef;
+  --calendar-sunday-text-color: #a6b2c1;
+  --clock-1-background: #141b26c9;
+  --clock-1-dial-background: #d0d7e1;
+  --input-search-icon-color: #b2bfce;
+  --settings-side-panel-text-color: #e3e8ef;
+  --settings-side-panel-bg: #141b26f0;
+  --launchpad-tab-selected-bg: #344b66;
+}
+.App.blue-home.theme-blue-mist {
+  --widget-background: #303c4bd6;
+  --theme-bg-with-opacity: #303c4bd6;
+  --theme-bg-with-opacity-50: #344253c9;
+}
+.App.blue-home.theme-blue-midnight {
+  --widget-background: #090d15e0;
+  --theme-bg-with-opacity: #090d15e0;
+  --theme-bg-with-opacity-50: #101722db;
+}
+/* Allow the full layout to scroll on shorter windows. */
+body:has(.blue-home), body:has(.blue-home) #root { overflow-y: auto; }
+.blue-home .clock-1__bezel, .blue-home .calendar-1__container { backdrop-filter: blur(24px); }
+/* Keep daily controls comfortably sized at normal browser zoom. */
+body:has(.blue-home) { zoom: 1; }
+.blue-home .main-content, .blue-home .main-content.has-clock-calendar { width: min(100%, 880px); }
+.blue-home .top-site__icon, .blue-home .top-sites__container .dock-site__icon { width: 38px; height: 38px; }
+.blue-home .top-site__item { min-width: 80px; padding: 12px 10px; gap: 9px; }
+.blue-home .top-site__title { font-size: 13px; max-width: 80px; }
+.blue-home .search-engine-switcher__tile-selection-indicator { width: 40px; height: 40px; padding: 8px; }
+.blue-home .search-engine-switcher__tile-container { font-size: 16px; padding: 12px 14px; gap: 10px; }
+.blue-home .search-engine-switcher__title { font-size: 16px; height: 64px; }
+.blue-home .search__container { height: 72px; }
+.blue-home .search-engine-dropdown__selected-icon { width: 30px; height: 30px; }
+.blue-home .greeting { font-size: clamp(28px, 3vw, 36px); }
+.home-appearance-mode { display: flex; flex-direction: column; gap: 12px; }
+.home-appearance-mode-options { display: flex; gap: 14px; }
+.home-appearance-mode-option { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 14px; background: var(--theme-bg-with-opacity); color: var(--theme-clr); border: 2px solid var(--theme-border); cursor: pointer; font: inherit; min-width: 140px; }
+.home-appearance-mode-option.selected { border-color: var(--theme-selection-color); }
+.home-appearance-preview { width: 140px; height: 74px; border-radius: 9px; }
+.home-appearance-preview.light { background: linear-gradient(145deg, #fff 5%, #e3e9ef 60%, #68a9df); }
+.home-appearance-preview.dark { background: linear-gradient(145deg, #31435a, #111925 70%, #205d98); }
+.App.blue-home.theme-blue-light {
+  color-scheme: light;
+  --theme-bg: #f4f7fb;
+  --theme-bg-secondary: #e8eef5;
+  --theme-bg-with-opacity: #ffffffc9;
+  --theme-bg-with-opacity-50: #ffffffb8;
+  --theme-bg-dock: #f8fbffcc;
+  --theme-clr: #20334b;
+  --theme-clr-secondary: #53677f;
+  --theme-selection-color: #2676c8;
+  --theme-shadow: #3655741c;
+  --theme-border: #8ba6c342;
+  --theme-link-clr: #1a63ae;
+  --theme-button-bg: #dce8f5;
+  --theme-toggle-bg: #bacbde;
+  --widget-background: #f8fbffcf;
+  --digital-clock-bg: #f8fbffcf;
+  --calendar-1-week-text-color: #2676c8;
+  --calendar-1-month-text-color: #53677f;
+  --calendar-month-text-color: #2676c8;
+  --calendar-events-current-date-text-color: #2676c8;
+  --calendar-date-text-color: #20334b;
+  --calendar-sunday-text-color: #53677f;
+  --clock-1-background: #f8fbffcf;
+  --clock-1-dial-background: #e6eef8;
+  --input-caret-color: #2676c8;
+  --input-search-icon-color: #53677f;
+  --settings-side-panel-text-color: #20334b;
+  --settings-side-panel-bg: #f6f9fcef;
+  --launchpad-tab-selected-bg: #c2dcf4;
+  --calendar-has-event-bg-color: #174774;
+  --calendar-events-banner-background-color: #c8e3f8;
+  --calendar-events-banner-text-color: #20334b;
+  background-image: url('./assets/blue-waves-light.svg');
+}
+.blue-home.theme-blue-light .hour-number { color: var(--theme-clr); }
+.blue-home.theme-blue-light .greeting { text-shadow: none; }
+.blue-home.theme-blue-light .home-header { --header-bg: #edf5fdd6; --header-clr: #20334b; }
+.blue-home.theme-blue-light .appearance__theme-color-selection-container[hidden] { display: none; }
+@media (max-width: 500px) { .home-appearance-mode-option { min-width: 100px; } .home-appearance-preview { width: 100px; } }

@@ -13,4 +13,3 @@ The name and extension title are defined in `src/static/personalBranding.ts`. Ex
 Existing storage keys are retained for compatibility with saved settings, notes, spaces, and backups. Optional Google account features still use the existing OAuth configuration; this has not been replaced with a personal Google client.
 
 [Privacy policy](privacy.html) · [Source notices](SOURCE_NOTICES.md) · [GPL v3 license](LICENSE)
-

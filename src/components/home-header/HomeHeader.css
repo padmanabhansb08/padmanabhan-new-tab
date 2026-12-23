@@ -1,0 +1,65 @@
+.home-header {
+  --header-bg: #8cb9d7cf;
+  --header-clr: #10263d;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px;
+  background: var(--header-bg);
+  color: var(--header-clr);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--theme-border);
+  z-index: 3;
+}
+.home-header-controls { display: flex; align-items: center; gap: 20px; }
+.home-header button, .home-header .connection-status { display: flex; align-items: center; justify-content: center; width: 28px; height: 32px; color: inherit; }
+.home-header button { border: 0; background: transparent; cursor: pointer; border-radius: 7px; padding: 3px; }
+.home-header button:hover { background: var(--theme-border); }
+.home-header svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.home-header .offline { opacity: .55; }
+.home-header time { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.App.blue-home { padding-top: 76px; }
+.blue-home .active-space-capsule { top: 56px; }
+@media (max-width: 500px) {
+  .home-header { padding: 0 10px; }
+  .home-header-controls { gap: 8px; }
+  .home-header time { font-size: 12px; }
+  .App.blue-home { padding-top: 68px; }
+}
+.home-header { justify-content: space-between; gap: 24px; }
+.home-header-greeting { display: flex; align-items: center; gap: 16px; min-width: 0; font-size: 14px; }
+.home-header-salutation { font-weight: 700; flex-shrink: 0; }
+.home-header-daily-message { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .8; }
+.home-header-controls { flex-shrink: 0; }
+@media (max-width: 1000px) {
+  .home-header-daily-message { display: none; }
+}
+@media (max-width: 600px) {
+  .home-header { height: auto; min-height: 64px; flex-wrap: wrap; gap: 2px 12px; padding-top: 5px; padding-bottom: 5px; }
+  .home-header-greeting { width: 100%; font-size: 12px; }
+  .home-header-daily-message { display: inline; }
+  .home-header-controls { margin-left: auto; }
+  .App.blue-home { padding-top: 90px; }
+  .blue-home .active-space-capsule { top: 76px; }
+}
+.home-header-greeting { font-size: 17px; min-width: 0; }
+.home-header-salutation { flex-shrink: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { .home-header-greeting { font-size: 15px; } }
+.home-header-greeting { font-size: 24px; }
+@media (max-width: 600px) { .home-header-greeting { font-size: 20px; } }
+/* Refined system typography, with native Apple fonts where available. */
+.home-header-greeting {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", sans-serif;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.home-header-salutation { font-weight: 500; }
+@media (max-width: 600px) { .home-header-greeting { font-size: 20px; } }

@@ -1,0 +1,20 @@
+import { useEffect, useState } from "react";
+
+const QUERY = "(prefers-reduced-motion: reduce)";
+
+// Tracks the OS "reduce motion" setting so animated UI can stay still.
+export default function useReducedMotion() {
+  const [reduced, setReduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia?.(QUERY).matches,
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia?.(QUERY);
+    if (!mql) return;
+    const onChange = () => setReduced(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  return reduced;
+}
